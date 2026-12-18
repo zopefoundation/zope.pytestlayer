@@ -9,7 +9,7 @@ from zope.pytestlayer import layered
 from ._compat import getmro
 
 
-@pytest.mark.tryfirst
+@pytest.hookimpl(tryfirst=True)
 def pytest_pycollect_makeitem(collector, name, obj):
     # this works because of two things:
     # * this plugin is called before the pytest unittest collector (if it
