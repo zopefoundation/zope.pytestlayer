@@ -51,6 +51,9 @@ def run_pytest(name, *args):
     cmd = [
         sys.executable, '-m', 'pytest', '-vs', '-p', 'no:removestalebytecode',
         '--disable-pytest-warnings',
+        # Python 3.15+ reports each doctest example as a subtest, do not
+        # render them to keep the output the same on all Python versions:
+        '-o', 'verbosity_subtests=0',
         os.path.join(os.path.dirname(__file__), 'fixture', name),
     ]
     cmd.extend(args)
